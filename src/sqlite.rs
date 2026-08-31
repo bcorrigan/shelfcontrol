@@ -123,7 +123,7 @@ impl Sqlite {
         let conn = self.pool.get().unwrap();
         let query = &self.get_count_sql(order_by_count, asc, filter.is_some(), offset, count, &T::get_table(), &T::get_pkcol());
         let mut stmt = conn.prepare(query)?;
-        let mut fullcount=0;
+        let mut fullcount: i64 = 0;
         let new_str = String::new();
 
         let some_params = params![format!("%{}%", filter.as_ref().unwrap_or(&new_str))];
@@ -133,13 +133,13 @@ impl Sqlite {
                 fullcount=row.get(3)?;
             }
             Ok(T::new(
-                row.get(0)?, 
+                row.get(0)?,
                 row.get(1)?
-            ))        
+            ))
         })?.filter_map(|t| t.ok()).collect();
 
         Ok(SearchResult {
-            count: fullcount,
+            count: fullcount as usize,
             start: offset as usize,
             query: filter,
             payload,

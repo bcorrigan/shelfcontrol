@@ -7,13 +7,13 @@ license="GPL-3.0-or-later"
 edition = "2021"
 
 [dependencies]
-epub = { git = "https://github.com/danigm/epub-rs" }
+epub = "2.1.4"
 clap = {version = "^4", features=["derive"]}
 r2d2 = "^0.8"
-r2d2_sqlite = "^0"
-tantivy = "^0.22"
-rusqlite = "^0.32"
-rayon = "^1.5"
+r2d2_sqlite = "0.35"
+tantivy = "^0.26"
+rusqlite = "0.40"
+rayon = "^1.10"
 walkdir = "^2"
 time = {version="^0.3", features=["serde", "formatting", "macros"]}
 #chrono = {version = "^0.4", features=["serde"]}
@@ -23,11 +23,11 @@ serde = "^1"
 serde_derive = "^1"
 ammonia = "4"
 maplit = "1" # dead, get rid of it
-itertools = "^0.13" #only used for string.join so should look to remove
+itertools = "^0.15" #only used for string.join so should look to remove
 failure = "^0.1" #deprecated - move to Anyhow or thiserror
 futures = "^0.3"
 urlencoding = "^2"
-serial_test = "^3.1" #doesn't work as a build-dependency for baffling reasons
+serial_test = "^4.0" #doesn't work as a build-dependency for baffling reasons
 
 [build-dependencies]
-ructe = "^0.17"
+ructe = "^0.18"

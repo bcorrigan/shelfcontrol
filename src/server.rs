@@ -56,7 +56,7 @@ impl Server {
 
 	#[allow(unreachable_code)]
 	pub fn serve(self) -> Result<(), tantivy::TantivyError> {
-		println!("Starting server on localhost:8000");
+		println!("Starting server on localhost:{}", self.port);
 
 		rouille::start_server((self.host.to_owned(), self.port), move |request| {
 			rouille::log(&request, io::stdout(), || {

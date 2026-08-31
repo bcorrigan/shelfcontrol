@@ -246,7 +246,7 @@ impl TantivyReader {
 
 		let tquery = &self.query_parser.parse_query(query)?;
 
-		let top_collector = TopDocs::with_limit(start + limit);
+		let top_collector = TopDocs::with_limit(start + limit).order_by_score();
 		let count_collector = Count;
 		let docs = searcher.search(tquery, &(top_collector, count_collector))?;
 		let count = docs.1;
@@ -351,7 +351,7 @@ impl TantivyReader {
 		let term_query = TermQuery::new(id_term, IndexRecordOption::Basic);
 
 		//could this be better with TopFieldCollector which uses a FAST field?
-		let maybedocs = searcher.search(&term_query, &TopDocs::with_limit(1));
+		let maybedocs = searcher.search(&term_query, &TopDocs::with_limit(1).order_by_score());
 
 		match maybedocs {
 			Ok(docs) => {
@@ -422,7 +422,7 @@ impl TantivyReader {
 
 		for v in vals {
 			//println!("{:?}", (v as &Facet));
-			tags.push(v.as_facet().unwrap().encoded_str().to_string());
+			tags.push(v.as_facet().unwrap_or("").to_string());
 			//tags.push(v.as_str().unwrap_or("").to_string());
 		}
 

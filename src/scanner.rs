@@ -1,4 +1,4 @@
-use epub::doc::EpubDoc;
+use epub::doc::{EpubDoc, MetadataItem};
 use itertools::Itertools;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
@@ -177,7 +177,7 @@ fn parse_epub(book_loc: &str, use_coverdir: bool, coverdir: &str) -> Result<Book
 		description: get_first_fd("description", &doc.metadata),
 		publisher: get_first_fd("publisher", &doc.metadata),
 		creator: get_first_fd("creator", &doc.metadata).map(unmangle_creator),
-		subject: doc.metadata.get("subject").cloned(),
+		subject: get_all_fd("subject", &doc.metadata),
 		file,
 		filesize: metadata.len() as i64,
 		modtime,
@@ -207,10 +207,20 @@ fn parse_epub(book_loc: &str, use_coverdir: bool, coverdir: &str) -> Result<Book
 	Ok(bm)
 }
 
-fn get_first_fd(mdfield: &str, md: &HashMap<String, Vec<String>>) -> Option<String> {
-	match md.get(mdfield) {
-		Some(vec) => Some(vec.get(0).unwrap().clone()),
-		None => None,
+fn get_first_fd(mdfield: &str, md: &[MetadataItem]) -> Option<String> {
+	md.iter().find(|item| item.property == mdfield).map(|item| item.value.clone())
+}
+
+fn get_all_fd(mdfield: &str, md: &[MetadataItem]) -> Option<Vec<String>> {
+	let vals: Vec<String> = md
+		.iter()
+		.filter(|item| item.property == mdfield)
+		.map(|item| item.value.clone())
+		.collect();
+	if vals.is_empty() {
+		None
+	} else {
+		Some(vals)
 	}
 }
 
