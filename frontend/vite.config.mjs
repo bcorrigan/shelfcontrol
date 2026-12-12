@@ -6,7 +6,12 @@ import { fileURLToPath, URL } from 'node:url'
 export default defineConfig({
   plugins: [
     Vue({
-      template: { transformAssetUrls },
+      template: {
+        transformAssetUrls,
+        compilerOptions: {
+          isCustomElement: (tag) => tag === 'foliate-view',
+        },
+      },
     }),
     Vuetify({
       autoImport: true,

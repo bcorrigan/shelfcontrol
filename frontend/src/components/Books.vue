@@ -431,17 +431,8 @@
       </v-card>
     </v-dialog>
 
-    <!-- EPUB Preview Dialog -->
-    <v-dialog v-model="previewdialog" fullscreen transition="dialog-bottom-transition">
-      <v-card class="d-flex flex-column fill-height">
-        <v-toolbar color="primary">
-          <v-btn icon="mdi-close" @click="closePreview" />
-          <v-toolbar-title>Read book</v-toolbar-title>
-          <v-spacer />
-        </v-toolbar>
-        <div id="reader" style="flex: 1; min-height: 85vh; width: 100%" />
-      </v-card>
-    </v-dialog>
+    <!-- EPUB Reader Dialog -->
+    <EpubReader v-model="previewdialog" :book="previewBook" />
 
     <!-- Cover Zoom Dialog -->
     <v-dialog
@@ -462,11 +453,12 @@
 </template>
 
 <script>
-import { Book, Rendition } from '@parkdoeui/epubjs'
 import { API_HOST } from '../api'
 import { useAppBarHeight } from './useAppBarHeight'
+import EpubReader from './EpubReader.vue'
 
 export default {
+  components: { EpubReader },
   emits: ['bookSearch'],
   setup() {
     const { appBarHeight } = useAppBarHeight()
@@ -485,11 +477,10 @@ export default {
       loading: false,
       coverdialog: false,
       previewdialog: false,
+      previewBook: null,
       errorMsg: null,
       searchtext: null,
       selectedIndex: 0,
-      epub: null,
-      rendition: null,
       relatedTags: [],
       similarAuthors: [],
       similarDialog: false,
@@ -527,7 +518,6 @@ export default {
   },
   beforeUnmount() {
     document.removeEventListener('keydown', this.handleKeyDown)
-    this.destroyEpub()
   },
   methods: {
     hasDescription(book) {
@@ -545,22 +535,8 @@ export default {
       this.coverdialog = true
     },
     openPreview(book) {
+      this.previewBook = book
       this.previewdialog = true
-      this.$nextTick(() => this.readEpub(book))
-    },
-    closePreview() {
-      this.previewdialog = false
-      this.destroyEpub()
-    },
-    destroyEpub() {
-      if (this.rendition) {
-        try { this.rendition.destroy() } catch { /* ignore */ }
-        this.rendition = null
-      }
-      if (this.epub) {
-        try { this.epub.destroy() } catch { /* ignore */ }
-        this.epub = null
-      }
     },
     runRouteQuery() {
       const raw = this.$route.params.search
@@ -805,37 +781,6 @@ export default {
           ? `No results for auto-tag "${this.activeAutoTag}"`
           : `No results for "${this.lastquery}"`
       }
-    },
-    readEpub(book) {
-      this.destroyEpub()
-      const reader = document.getElementById('reader')
-      if (reader) {
-        while (reader.firstChild) {
-          reader.removeChild(reader.firstChild)
-        }
-      }
-
-      const epub = new Book(`${this.host}/api/book/${book.id}.epub`, { openAs: 'epub' })
-      const rendition = new Rendition(epub, {
-        manager: 'continuous',
-        flow: 'scrolled',
-        width: '100%',
-        height: '100%',
-      })
-      this.epub = epub
-      this.rendition = rendition
-
-      rendition.on('rendered', (_e, iframe) => {
-        iframe.iframe.contentWindow.focus()
-      })
-
-      epub.ready.then(() => {
-        const target = document.getElementById('reader')
-        if (target && this.rendition === rendition) {
-          rendition.attachTo(target)
-          rendition.display(1)
-        }
-      })
     },
     download(book) {
       this.$axios

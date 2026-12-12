@@ -64,6 +64,14 @@
                 Path from "{{ shortTitle(pinnedStart.title, 22) }}"
               </v-btn>
               <v-btn
+                variant="tonal"
+                color="amber-darken-4"
+                prepend-icon="mdi-book-open-outline"
+                @click="openPreview(graph.center)"
+              >
+                Preview
+              </v-btn>
+              <v-btn
                 variant="outlined"
                 color="amber-darken-4"
                 prepend-icon="mdi-download"
@@ -418,6 +426,15 @@
                         size="small"
                         variant="text"
                         color="amber-darken-4"
+                        prepend-icon="mdi-book-open-outline"
+                        @click="openPreview(entry.book)"
+                      >
+                        Preview
+                      </v-btn>
+                      <v-btn
+                        size="small"
+                        variant="text"
+                        color="amber-darken-4"
                         prepend-icon="mdi-download"
                         @click="download(entry.book)"
                       >
@@ -485,15 +502,19 @@
         </v-col>
       </v-row>
     </template>
+
+    <EpubReader v-model="previewDialog" :book="previewBook" />
   </v-container>
 </template>
 
 <script>
 import { API_HOST } from '../api'
+import EpubReader from './EpubReader.vue'
 
 const PINNED_KEY = 'shelfcontrol_path_start'
 
 export default {
+  components: { EpubReader },
   props: {
     id: {
       type: [String, Number],
@@ -512,6 +533,8 @@ export default {
       pinnedStart: this.loadPinned(),
       pathLoading: false,
       pathResult: null,
+      previewDialog: false,
+      previewBook: null,
     }
   },
   computed: {
@@ -789,6 +812,10 @@ export default {
     },
     searchSubject(tag) {
       this.$router.push({ name: 'books', params: { search: `tags:"/${tag}"` } })
+    },
+    openPreview(book) {
+      this.previewBook = book
+      this.previewDialog = true
     },
     download(book) {
       this.$axios

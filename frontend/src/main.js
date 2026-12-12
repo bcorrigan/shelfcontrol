@@ -1,6 +1,5 @@
 import { createApp } from 'vue'
 import { createWebHistory, createRouter } from 'vue-router'
-import epubjs from '@parkdoeui/epubjs'
 
 import { api } from './api'
 import vuetify from '@/plugins/vuetify'
@@ -21,7 +20,6 @@ const router = createRouter({
 
 const app = createApp(App)
 app.config.globalProperties.$axios = api
-app.config.globalProperties.$epubjs = epubjs
 
 app.use(router)
 app.use(vuetify)
