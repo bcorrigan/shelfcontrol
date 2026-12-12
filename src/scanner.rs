@@ -1,22 +1,23 @@
 use epub::doc::{EpubDoc, MetadataItem};
-use itertools::Itertools;
 use rayon::prelude::*;
 use std::collections::{HashMap, HashSet};
 use std::error::Error;
 use std::fs;
 use std::fs::File;
 
+use crate::excerpt;
+use crate::progress::{ProgressReporter, StageSummary, DEFAULT_LOG_EVERY};
 use crate::sqlite::Sqlite;
 use crate::BookWriter;
 use crate::{AuthorCount, BookMetadata, PublisherCount, TagCount};
 use std::io::Write;
 use std::path::Path;
 use std::process;
-use std::time::SystemTime;
-use time::format_description::BorrowedFormatItem;
-use time::macros::format_description;
-use time::{Duration, OffsetDateTime};
+use std::time::{Duration, Instant};
 use walkdir::{DirEntry, WalkDir};
+
+const SCAN_BATCH_SIZE: usize = 1000;
+const TANTIVY_COMMIT_EVERY: usize = 10_000;
 
 fn is_hidden(entry: &DirEntry) -> bool {
 	entry.file_name().to_str().map(|s| s.starts_with(".")).unwrap_or(false)
@@ -32,7 +33,7 @@ pub fn scan_dirs(
 	use_coverdir: bool,
 	mut writer: Box<dyn BookWriter + Send + Sync>,
 	sqlite_writer: Sqlite,
-) -> Result<(), Box<dyn std::error::Error>> {
+) -> Result<StageSummary, Box<dyn std::error::Error>> {
 	for directory in &dirs {
 		if !Path::new(&directory).exists() {
 			eprintln!("Directory {} does not exist.", &directory);
@@ -63,11 +64,13 @@ pub fn scan_dirs(
 	let mut publisher_counts = HashMap::new();
 	let seen_bookids = std::sync::RwLock::new(HashSet::new());
 	let mut wrote: u64 = 0;
-	let errored = std::sync::Mutex::new(0);
+	let mut fallback_excerpts: u64 = 0;
+	let mut uncommitted: usize = 0;
+	let errored = std::sync::Mutex::new(0u64);
 	let mut processed: u64 = 0;
-	let mut batch_start = SystemTime::now();
-	let scan_start = SystemTime::now();
-	let mut book_batch = vec![];
+	let scan_start = Instant::now();
+	let mut progress = ProgressReporter::new("scan", "parse", total_books as usize, DEFAULT_LOG_EVERY);
+	let mut book_batch = Vec::with_capacity(SCAN_BATCH_SIZE);
 
 	for dir in &dirs {
 		let walker = WalkDir::new(&dir).into_iter();
@@ -79,7 +82,8 @@ pub fn scan_dirs(
 
 						processed += 1;
 
-						if processed % 10000 == 0 || processed >= total_books {
+						if book_batch.len() >= SCAN_BATCH_SIZE || processed >= total_books {
+							let parse_start = Instant::now();
 							let bms: Vec<BookMetadata> = book_batch
 								.par_iter()
 								.map(|book_path| match parse_epub(book_path, use_coverdir, &coverdir) {
@@ -98,11 +102,13 @@ pub fn scan_dirs(
 										None
 									}
 								})
-								.filter(|bmo| bmo.is_some())
-								.map(|bms| bms.unwrap())
+								.flatten()
 								.collect();
+							let parse_elapsed = parse_start.elapsed();
 
 							wrote += bms.len() as u64;
+							fallback_excerpts += bms.iter().filter(|b| b.excerpt.is_some()).count() as u64;
+							uncommitted += bms.len();
 
 							if let Err(e) = writer.write_epubs(&bms) {
 								eprintln!("Error writing batch:{}", e);
@@ -112,11 +118,14 @@ pub fn scan_dirs(
 									BookMetadata::add_counts(&bm.creator, &mut creator_counts);
 									BookMetadata::add_counts(&bm.publisher, &mut publisher_counts);
 								}
-								writer.commit()?;
+								if uncommitted >= TANTIVY_COMMIT_EVERY || processed >= total_books {
+									writer.commit()?;
+									uncommitted = 0;
+								}
 							}
 
-							report_progress(processed, total_books, wrote, batch_start, scan_start);
-							batch_start = SystemTime::now();
+							let note = format!("wrote {}, excerpts {}", wrote, fallback_excerpts);
+							progress.record(processed as usize, parse_elapsed, Some(&note));
 
 							book_batch.clear();
 						}
@@ -130,7 +139,8 @@ pub fn scan_dirs(
 		}
 	}
 
-	report_final(total_books, wrote, *errored.lock().unwrap(), scan_start);
+	let error_count = *errored.lock().unwrap();
+	report_final(total_books, wrote, error_count, fallback_excerpts, scan_start.elapsed());
 
 	println!(
 		"Writing counts to sqlite - {} creators, {} publishers, {} tags",
@@ -144,11 +154,9 @@ pub fn scan_dirs(
 	sqlite_writer.write_counts::<TagCount>(tags)?;
 
 	println!("Scan complete.");
-	//we commit only once at the end, this results in one segment which is much faster than 5000 segments
-	//writer.commit()?;
 	println!("Index created and garbage collected");
 
-	Ok(())
+	Ok(progress.finish(wrote as usize))
 }
 
 fn parse_epub(book_loc: &str, use_coverdir: bool, coverdir: &str) -> Result<BookMetadata, Box<dyn Error>> {
@@ -171,10 +179,17 @@ fn parse_epub(book_loc: &str, use_coverdir: bool, coverdir: &str) -> Result<Book
 		}
 	};
 
+	let description = get_first_fd("description", &doc.metadata);
+	let fallback_excerpt = if excerpt::needs_fallback_excerpt(description.as_deref()) {
+		excerpt::extract_fallback_excerpt(&mut doc)
+	} else {
+		None
+	};
+
 	let mut bm = BookMetadata {
 		id: 0i64,
 		title: get_first_fd("title", &doc.metadata),
-		description: get_first_fd("description", &doc.metadata),
+		description,
 		publisher: get_first_fd("publisher", &doc.metadata),
 		creator: get_first_fd("creator", &doc.metadata).map(unmangle_creator),
 		subject: get_all_fd("subject", &doc.metadata),
@@ -184,6 +199,8 @@ fn parse_epub(book_loc: &str, use_coverdir: bool, coverdir: &str) -> Result<Book
 		pubdate: get_first_fd("date", &doc.metadata),
 		moddate: get_first_fd("date", &doc.metadata),
 		cover_mime,
+		excerpt: fallback_excerpt,
+		auto_tags: None,
 	};
 
 	bm.id = bm.hash_md();
@@ -226,7 +243,7 @@ fn get_all_fd(mdfield: &str, md: &[MetadataItem]) -> Option<Vec<String>> {
 
 //Attempt to unmangle author names to be consistent
 fn unmangle_creator(creator: String) -> String {
-	let unspaced_creator = creator.split_whitespace().join(" ");
+	let unspaced_creator = creator.split_whitespace().collect::<Vec<_>>().join(" ");
 	if unspaced_creator.matches(',').count() == 1 {
 		let parts: Vec<&str> = unspaced_creator.split(',').collect();
 		return format!("{} {}", parts[1].trim(), parts[0].trim());
@@ -245,52 +262,25 @@ fn test_unmangle() {
 	assert_eq!(lovecraft, unmangle_creator(" H.P.\t \tLovecraft ".to_string()));
 }
 
-fn report_progress(processed: u64, total_books: u64, wrote: u64, batch_start: SystemTime, scan_start: SystemTime) {
-	match SystemTime::now().duration_since(batch_start) {
-		Ok(n) => {
-			let millis = n.as_secs() * 1000 + u64::from(n.subsec_millis());
-			let bps = (1000f64 / millis as f64) * 10000_f64;
-
-			//took 10,000 ms to do 1000 books
-			//= (1000 / 10000) * 1000 =
-
-			let total_secs = SystemTime::now().duration_since(scan_start).unwrap().as_secs();
-			let total_bps = processed as f64 / total_secs as f64;
-			let est_secs = ((total_books - processed) as f64 / total_bps) as i64;
-
-			let local = OffsetDateTime::now_utc();
-			let end_time = local.checked_add(Duration::seconds(est_secs)).unwrap();
-
-			println!(
-				"Batch rate: {}bps. Wrote {}. Overall {}bps, estimated completion at {}",
-				bps,
-				&wrote,
-				total_bps,
-				end_time.format(FORMAT).unwrap(),
-			);
-		}
-		Err(_) => panic!("Time went backwards."),
-	}
-}
-
-const FORMAT: &[BorrowedFormatItem<'_>] = format_description!("[hour]:[minute]:[second]");
-
-fn report_final(total_books: u64, wrote: u64, errored_books: u64, scan_start: SystemTime) {
-	match SystemTime::now().duration_since(scan_start) {
-		Ok(n) => {
-			let millis = n.as_secs() * 1000 + u64::from(n.subsec_millis());
-			let actual_bps = (1000f64 / millis as f64) * wrote as f64;
-			let processed_bps = (1000f64 / millis as f64) * total_books as f64;
-			println!(
-				"Completed. Actual: {}bps Total processed: {}bps Total written: {} Errored: {} Duplicates: {} Duration(s): {}",
-				actual_bps,
-				processed_bps,
-				wrote,
-				errored_books,
-				total_books - wrote - errored_books,
-				n.as_secs()
-			);
-		}
-		Err(_) => panic!("Time went backwards."),
-	}
+fn report_final(total_books: u64, wrote: u64, errored_books: u64, fallback_excerpts: u64, elapsed: Duration) {
+	let secs = elapsed.as_secs_f64().max(1e-6);
+	let actual_bps = wrote as f64 / secs;
+	let processed_bps = total_books as f64 / secs;
+	let avg_ms = if total_books > 0 {
+		(secs * 1000.0) / total_books as f64
+	} else {
+		0.0
+	};
+	println!(
+		"Scan finished: written {} ({:.1} books/s), processed {} ({:.1} books/s, avg {:.2} ms/book), excerpts {}, errored {}, duplicates {}, duration {:.2}s",
+		wrote,
+		actual_bps,
+		total_books,
+		processed_bps,
+		avg_ms,
+		fallback_excerpts,
+		errored_books,
+		total_books.saturating_sub(wrote).saturating_sub(errored_books),
+		secs
+	);
 }

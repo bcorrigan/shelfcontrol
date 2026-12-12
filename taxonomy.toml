@@ -1,0 +1,896 @@
+# ShelfControl Fine-Grained Taxonomy
+#
+# Each [[tag]] defines a specific, high-signal discovery tag (micro-genre,
+# trope, theme, historical setting, or non-fiction discipline).
+# Broad parent buckets like "science fiction" are intentionally avoided in
+# favour of specific concepts like "first-contact" or "technological-singularity".
+#
+# You can pass a customized copy via: shelfcontrol tag --taxonomy path/to/taxonomy.toml
+
+# ============================================================================
+# Speculative & Science Fiction Concepts
+# ============================================================================
+
+[[tag]]
+slug = "first-contact"
+category = "sci-fi"
+description = "First contact between humanity and alien intelligence, decoding extraterrestrial signals, diplomatic encounters with unknown species, or discovering alien artefacts."
+
+[[tag]]
+slug = "technological-singularity"
+category = "sci-fi"
+description = "The technological singularity, recursive self-improving artificial superintelligence, posthuman transcendence, and rapid civilization-altering technological acceleration."
+
+[[tag]]
+slug = "ai-consciousness"
+category = "sci-fi"
+description = "Sentient artificial intelligence, machine consciousness, android personhood, synthetic minds questioning identity, autonomy, and emotion."
+
+[[tag]]
+slug = "ai-rebellion"
+category = "sci-fi"
+description = "Rogue artificial intelligence, robot uprising, autonomous machines turning against their human creators, and survival against hostile synthetic intellects."
+
+[[tag]]
+slug = "mind-uploading"
+category = "sci-fi"
+description = "Digitised human consciousness, mind uploading into virtual worlds or clone bodies, digital immortality, and backup copies of the self."
+
+[[tag]]
+slug = "simulated-reality"
+category = "sci-fi"
+description = "Simulated universes, virtual reality worlds indistinguishable from physical life, ontological doubt, and characters discovering their world is artificial."
+
+[[tag]]
+slug = "cyberpunk"
+category = "sci-fi"
+description = "Cyberpunk futures of megacorporations, neon-lit urban decay, hackers, neural implants, cybernetic augmentation, and high-tech low-life noir."
+
+[[tag]]
+slug = "biopunk"
+category = "sci-fi"
+description = "Biopunk science fiction centred on genetic engineering, synthetic biology, designer organisms, biohacking, and corporate control over DNA."
+
+[[tag]]
+slug = "solarpunk"
+category = "sci-fi"
+description = "Solarpunk ecological futures featuring renewable energy, sustainable architecture, cooperative communities, and hopeful climate adaptation."
+
+[[tag]]
+slug = "steampunk"
+category = "sci-fi"
+description = "Steampunk retro-futurism driven by steam power, clockwork automatons, airships, Victorian-inspired inventors, and brass-and-gear machinery."
+
+[[tag]]
+slug = "generation-ship"
+category = "sci-fi"
+description = "Multi-generational interstellar starships carrying isolated societies across centuries of deep space, often facing cultural drift, mutiny, or forgotten origins."
+
+[[tag]]
+slug = "space-opera"
+category = "sci-fi"
+description = "Sweeping interstellar space opera with galactic empires, starship fleets, faction politics, alien coalitions, and grand cosmic adventure."
+
+[[tag]]
+slug = "hard-science-fiction"
+category = "sci-fi"
+description = "Scientifically rigorous futuristic fiction grounded in astrophysics, orbital mechanics, realistic spacecraft engineering, and plausible technical problem-solving."
+
+[[tag]]
+slug = "military-sci-fi"
+category = "sci-fi"
+description = "Futuristic warfare, space marines, starship fleet tactics, powered armour combat, chain-of-command discipline, and interstellar military campaigns."
+
+[[tag]]
+slug = "space-exploration"
+category = "sci-fi"
+description = "Deep-space voyages, planetary surveys, astronaut missions to the Moon, Mars, or outer solar system, and scientific discovery beyond Earth."
+
+[[tag]]
+slug = "terraforming"
+category = "sci-fi"
+description = "Planetary engineering, terraforming barren worlds like Mars into habitable ecosystems, ecological transformation, and frontier colonisation."
+
+[[tag]]
+slug = "exoplanet-survival"
+category = "sci-fi"
+description = "Castaways, colonists, or explorers struggling to survive hostile alien environments, strange planetary ecosystems, and isolation on distant worlds."
+
+[[tag]]
+slug = "megastructures"
+category = "sci-fi"
+description = "Cosmic-scale engineering such as Dyson spheres, ringworlds, orbital habitats, O'Neill cylinders, and ancient colossal alien structures."
+
+[[tag]]
+slug = "alien-archaeology"
+category = "sci-fi"
+description = "Xenoarchaeology, exploring ruins of vanished precursor civilisations, uncovering ancient extraterrestrial technology, and cosmic mysteries."
+
+[[tag]]
+slug = "alien-linguistics"
+category = "sci-fi"
+description = "Xenolinguistics, translating alien languages, communication barriers between radically different minds, and how language shapes perception."
+
+[[tag]]
+slug = "time-loop"
+category = "sci-fi"
+description = "Characters trapped in repeating time loops, reliving the same day or period repeatedly to uncover hidden patterns and escape causality."
+
+[[tag]]
+slug = "time-travel"
+category = "sci-fi"
+description = "Time machines, temporal paradoxes, historical interventions, time-policing agencies, and the unintended consequences of altering the past."
+
+[[tag]]
+slug = "parallel-universes"
+category = "sci-fi"
+description = "Multiverse travel, parallel timelines, quantum branching realities, alternate versions of oneself, and crossings between divergent worlds."
+
+[[tag]]
+slug = "alternate-history"
+category = "sci-fi"
+description = "Counterfactual alternate history imagining how world politics, wars, and societies would diverge after a pivotal historical turning point."
+
+[[tag]]
+slug = "dystopian-surveillance"
+category = "sci-fi"
+description = "Authoritarian surveillance states, totalitarian propaganda, thought policing, algorithmic social control, and rebellion against oppressive regimes."
+
+[[tag]]
+slug = "post-apocalyptic"
+category = "sci-fi"
+description = "Life after societal collapse, nuclear war, pandemic, or global catastrophe, scavenging ruins, and rebuilding fragile human communities."
+
+[[tag]]
+slug = "climate-fiction"
+category = "sci-fi"
+description = "Near-future ecological crisis, rising seas, extreme weather, resource scarcity, geoengineering, and human adaptation to a warming planet."
+
+[[tag]]
+slug = "transhumanism"
+category = "sci-fi"
+description = "Human biological and cognitive enhancement, radical life extension, cybernetic evolution, and the ethics of transforming human nature."
+
+[[tag]]
+slug = "nanotechnology"
+category = "sci-fi"
+description = "Molecular assemblers, nanobots, programmable matter, grey goo scenarios, and microscopic engineering reshaping industry and medicine."
+
+[[tag]]
+slug = "space-crime-and-smugglers"
+category = "sci-fi"
+description = "Outlaw starship crews, space smugglers, bounty hunters, frontier stations, and roguish heists on the fringes of interplanetary law."
+
+# ============================================================================
+# Fantasy Micro-Genres & Tropes
+# ============================================================================
+
+[[tag]]
+slug = "grimdark"
+category = "fantasy"
+description = "Grimdark fantasy marked by moral ambiguity, brutal warfare, cynical anti-heroes, bleak political realism, and unforgiving violence."
+
+[[tag]]
+slug = "urban-fantasy"
+category = "fantasy"
+description = "Hidden magical societies, supernatural creatures, and spellcasters operating secretly inside modern contemporary cities."
+
+[[tag]]
+slug = "portal-fantasy"
+category = "fantasy"
+description = "Protagonists transported from the mundane world through a doorway, rift, or summoning into a magical secondary realm."
+
+[[tag]]
+slug = "progression-fantasy"
+category = "fantasy"
+description = "Fantasy centred on systematic training, cultivation, ascending magical tiers, mastering arcane skills, and measurable growth in power."
+
+[[tag]]
+slug = "litrpg"
+category = "fantasy"
+description = "GameLit and LitRPG adventures featuring explicit game mechanics, character stats, experience levels, dungeons, and quest systems."
+
+[[tag]]
+slug = "cozy-fantasy"
+category = "fantasy"
+description = "Low-stakes, comforting fantasy focused on community, found family, magical shops, inns, baking, and gentle slice-of-life warmth."
+
+[[tag]]
+slug = "sword-and-sorcery"
+category = "fantasy"
+description = "Pulp-inspired sword and sorcery featuring wandering warriors, sinister sorcerers, lost temples, lethal combat, and personal stakes."
+
+[[tag]]
+slug = "magic-school"
+category = "fantasy"
+description = "Arcane academies, wizarding universities, magical apprenticeships, rival houses, dangerous exams, and secrets buried beneath school walls."
+
+[[tag]]
+slug = "dark-academia"
+category = "fantasy"
+description = "Obsessive scholars, elite universities, secret societies, classical texts, forbidden knowledge, rivalry, and gothic intellectual intrigue."
+
+[[tag]]
+slug = "faerie-folklore"
+category = "fantasy"
+description = "Fae courts, changelings, tricky fairy bargains, enchanted woods, and mythic folklore rooted in Celtic or European fairy tales."
+
+[[tag]]
+slug = "mythic-retelling"
+category = "fantasy"
+description = "Reimaginings of classical Greek, Norse, Egyptian, or Arthurian mythology from fresh character perspectives."
+
+[[tag]]
+slug = "political-intrigue-fantasy"
+category = "fantasy"
+description = "Dynastic succession crises, royal court conspiracies, noble house rivalries, espionage, treaties, and ruthless power struggles in fantasy realms."
+
+[[tag]]
+slug = "fantasy-heist"
+category = "fantasy"
+description = "Crews of thieves, con artists, and rogues executing elaborate magical heists, vault break-ins, and criminal schemes in fantasy cities."
+
+[[tag]]
+slug = "flintlock-fantasy"
+category = "fantasy"
+description = "Early-modern fantasy blending gunpowder muskets, cannons, revolutions, and military logistics with sorcery."
+
+[[tag]]
+slug = "gaslamp-fantasy"
+category = "fantasy"
+description = "Nineteenth-century gaslit fantasy combining Victorian manners, occult mysteries, secret societies, and industrial-age magic."
+
+[[tag]]
+slug = "weird-fiction"
+category = "fantasy"
+description = "Surreal, dreamlike, genre-defying weird fiction featuring grotesque cities, uncanny transformations, and bizarre metaphysical logic."
+
+[[tag]]
+slug = "magical-realism"
+category = "fantasy"
+description = "Literary fiction where subtle miraculous or impossible elements weave seamlessly into ordinary everyday reality."
+
+[[tag]]
+slug = "alchemy-and-occult"
+category = "fantasy"
+description = "Hermetic alchemy, grimoires, ritual summoning, esoteric cabals, demonology, and occult scholars dabbling in forbidden forces."
+
+[[tag]]
+slug = "necromancy"
+category = "fantasy"
+description = "Death magic, necromancers, skeletal servants, haunted tombs, ghosts, and characters negotiating the boundary between life and death."
+
+[[tag]]
+slug = "dragons"
+category = "fantasy"
+description = "Stories prominently featuring dragons, dragon riders, ancient wyrms, hoards, or bonds between humans and winged fire-breathers."
+
+[[tag]]
+slug = "vampires"
+category = "fantasy"
+description = "Immortal vampires, bloodlust, nocturnal covens, gothic seduction, vampire hunters, and curses of eternal undeath."
+
+[[tag]]
+slug = "gods-and-mortals"
+category = "fantasy"
+description = "Pantheons of active deities, divine interventions, mortals defying or ascending to godhood, and cosmic theological conflicts."
+
+# ============================================================================
+# Horror & Supernatural
+# ============================================================================
+
+[[tag]]
+slug = "cosmic-horror"
+category = "horror"
+description = "Lovecraftian cosmic horror of incomprehensible elder entities, humanity's insignificance in a vast uncaring cosmos, and creeping madness."
+
+[[tag]]
+slug = "gothic-horror"
+category = "horror"
+description = "Atmospheric gothic horror with decaying estates, cursed portraits, ancestral secrets, brooding decay, obsession, and supernatural dread."
+
+[[tag]]
+slug = "folk-horror"
+category = "horror"
+description = "Isolated rural villages, pagan rituals, sinister local traditions, ancient woodland spirits, and outsiders trapped by eldritch folk customs."
+
+[[tag]]
+slug = "psychological-horror"
+category = "horror"
+description = "Claustrophobic terror rooted in paranoia, fractured sanity, gaslighting, hallucinations, and dread inside the human mind."
+
+[[tag]]
+slug = "haunted-house"
+category = "horror"
+description = "Malevolent buildings, haunted manors, ghostly apparitions, cursed architecture, and families terrorised by trapped spirits."
+
+[[tag]]
+slug = "body-horror"
+category = "horror"
+description = "Visceral horror involving grotesque physical mutation, parasites, contagion, surgical experiments, and loss of bodily integrity."
+
+[[tag]]
+slug = "zombie-outbreak"
+category = "horror"
+description = "Viral plagues, undead hordes, quarantined cities, and desperate bands of survivors fighting off a zombie apocalypse."
+
+[[tag]]
+slug = "ghost-story"
+category = "horror"
+description = "Classic spectral tales, uncanny hauntings, unresolved deaths, eerie encounters with phantoms, and quiet supernatural chills."
+
+[[tag]]
+slug = "southern-gothic"
+category = "horror"
+description = "Decay, eccentricity, haunted family legacies, religious fervour, and grotesque dark undercurrents in the American South."
+
+[[tag]]
+slug = "occult-detective"
+category = "horror"
+description = "Investigators of supernatural crimes, exorcists, paranormal sleuths, and detectives confronting demons, curses, and arcane murders."
+
+# ============================================================================
+# Mystery, Crime & Thriller
+# ============================================================================
+
+[[tag]]
+slug = "locked-room-mystery"
+category = "mystery-thriller"
+description = "Impossible crimes and locked-room murders solved through rigorous deductive reasoning, ingenious alibi dismantling, and puzzle-box plotting."
+
+[[tag]]
+slug = "whodunit"
+category = "mystery-thriller"
+description = "Classic fair-play murder mystery with a closed circle of suspects, red herrings, hidden motives, and a climactic detective reveal."
+
+[[tag]]
+slug = "cozy-mystery"
+category = "mystery-thriller"
+description = "Gentle amateur-sleuth mysteries set in charming small villages or bookshops, with minimal gore and witty eccentric characters."
+
+[[tag]]
+slug = "police-procedural"
+category = "mystery-thriller"
+description = "Realistic law-enforcement investigations following detectives, forensic evidence, witness interviews, and institutional police work."
+
+[[tag]]
+slug = "hardboiled-noir"
+category = "mystery-thriller"
+description = "Cynical private detectives, femme fatales, rain-slicked city streets, corrupt elites, moral compromise, and terse noir narration."
+
+[[tag]]
+slug = "nordic-noir"
+category = "mystery-thriller"
+description = "Bleak Scandinavian crime fiction set against wintry landscapes, exploring social hypocrisy, trauma, and methodical detective work."
+
+[[tag]]
+slug = "cold-case"
+category = "mystery-thriller"
+description = "Reopening decades-old unsolved murders or disappearances, sifting archival evidence, and unearthing long-buried family secrets."
+
+[[tag]]
+slug = "serial-killer"
+category = "mystery-thriller"
+description = "Hunting methodical serial murderers, criminal profiling, psychological cat-and-mouse chases, and dark forensic thrillers."
+
+[[tag]]
+slug = "espionage-and-spycraft"
+category = "mystery-thriller"
+description = "Intelligence agencies, double agents, covert tradecraft, dead drops, mole hunts, geopolitical betrayal, and cold-eyed spies."
+
+[[tag]]
+slug = "political-conspiracy"
+category = "mystery-thriller"
+description = "Shadowy cabals, government cover-ups, whistleblowers on the run, assassinations, and high-stakes state conspiracies."
+
+[[tag]]
+slug = "legal-thriller"
+category = "mystery-thriller"
+description = "Courtroom battles, high-stakes trials, defence attorneys, judicial corruption, legal manoeuvring, and wrongful convictions."
+
+[[tag]]
+slug = "techno-thriller"
+category = "mystery-thriller"
+description = "Fast-paced modern thrillers driven by cyberwarfare, military hardware, intelligence satellites, hacking, and cutting-edge technology."
+
+[[tag]]
+slug = "heist-and-caper"
+category = "mystery-thriller"
+description = "Elaborate robberies, confidence tricks, art theft, master thieves assembling specialist crews, and clever double-crosses."
+
+[[tag]]
+slug = "domestic-suspense"
+category = "mystery-thriller"
+description = "Twisty psychological thrillers hidden inside marriages, suburban neighbourhoods, toxic friendships, and deceptive domestic facades."
+
+[[tag]]
+slug = "organized-crime"
+category = "mystery-thriller"
+description = "Mafia families, criminal syndicates, cartel wars, underworld loyalty, money laundering, and gangster rise-and-fall sagas."
+
+# ============================================================================
+# Literary Devices, Narrative Forms & Human Themes
+# ============================================================================
+
+[[tag]]
+slug = "unreliable-narrator"
+category = "literary-theme"
+description = "Stories told by deceptive, self-deluded, biased, or mentally unstable narrators whose version of events cannot be taken at face value."
+
+[[tag]]
+slug = "epistolary"
+category = "literary-theme"
+description = "Epistolary novel written strictly as a sequence of personal letters, diaries, logs, or exchanged correspondence between characters."
+
+[[tag]]
+slug = "social-satire"
+category = "literary-theme"
+description = "Biting ironic satire mocking social pretensions, aristocracy, bureaucracy, hypocrisy, greed, and institutional absurdity."
+
+[[tag]]
+slug = "social-critique"
+category = "literary-theme"
+description = "Passionate literary critique of poverty, systemic inequality, cruel institutions, social injustice, and exploitation of the powerless."
+
+[[tag]]
+slug = "class-struggle"
+category = "literary-theme"
+description = "Sharp divisions between wealthy elites and working poor, aristocratic privilege, labour conflict, and struggles for social mobility."
+
+[[tag]]
+slug = "legal-injustice"
+category = "literary-theme"
+description = "Labyrinthine courts, grinding lawsuits, punitive prisons, bureaucratic cruelty, and ordinary lives crushed by broken legal systems."
+
+[[tag]]
+slug = "industrial-alienation"
+category = "literary-theme"
+description = "Grim factory towns, soulless utilitarianism, mechanised labour, soot-choked industrial cities, and human spirit versus economic dogma."
+
+[[tag]]
+slug = "moral-corruption"
+category = "literary-theme"
+description = "Seductive temptation, Faustian bargains, vanity, decadence, hedonism, and the slow moral decay of a soul corrupted by pleasure or power."
+
+[[tag]]
+slug = "aestheticism"
+category = "literary-theme"
+description = "Art for art's sake, obsession with beauty, youth, artistic creation, wit, dandyism, and the collision between aesthetics and morality."
+
+[[tag]]
+slug = "redemption"
+category = "literary-theme"
+description = "Ex-convicts, outcasts, or flawed souls seeking moral transformation, mercy, forgiveness, and sacrifice to atone for past sins."
+
+[[tag]]
+slug = "revenge"
+category = "literary-theme"
+description = "Obsessive vengeance, elaborate plots of retribution against betrayers, blood feuds, and the corrosive cost of settling scores."
+
+[[tag]]
+slug = "coming-of-age"
+category = "literary-theme"
+description = "Bildungsroman journeys from childhood or adolescence into adulthood, marked by loss of innocence, self-discovery, and formative choices."
+
+[[tag]]
+slug = "found-family"
+category = "literary-theme"
+description = "Misfits, orphans, or travellers forging deep chosen kinship, fierce loyalty, and emotional refuge outside biological ties."
+
+[[tag]]
+slug = "family-saga"
+category = "literary-theme"
+description = "Multi-generational family chronicles tracing inheritance, secrets, marriages, decline, and shifting fortunes across decades."
+
+[[tag]]
+slug = "short-story-collection"
+category = "literary-theme"
+description = "Anthologies and collections of short fiction, vignettes, character sketches, and compressed slices of ordinary human life."
+
+[[tag]]
+slug = "philosophical-fiction"
+category = "literary-theme"
+description = "Novels and stories driven by deep philosophical inquiry into free will, morality, truth, meaning, human nature, and society."
+
+[[tag]]
+slug = "psychological-portrait"
+category = "literary-theme"
+description = "Intimate, penetrating interior studies of human psychology, quiet emotional turmoil, longing, envy, and subtle interpersonal drama."
+
+[[tag]]
+slug = "addiction-and-obsession"
+category = "literary-theme"
+description = "Compulsive substance abuse, opium or alcohol dependency, feverish dreams, psychological fixation, and self-destructive cravings."
+
+[[tag]]
+slug = "isolation-and-madness"
+category = "literary-theme"
+description = "Solitude, alienation from society, sensory deprivation, creeping paranoia, and descent into psychological breakdown."
+
+[[tag]]
+slug = "forbidden-romance"
+category = "literary-theme"
+description = "Passionate love affairs defying class barriers, family feuds, societal taboos, or strict moral conventions."
+
+[[tag]]
+slug = "tragic-romance"
+category = "literary-theme"
+description = "Ill-fated love stories marked by longing, betrayal, sacrifice, separation, and devastating emotional heartbreak."
+
+[[tag]]
+slug = "romantic-comedy"
+category = "literary-theme"
+description = "Lighthearted, witty romantic fiction featuring playful banter, humorous misunderstandings, opposites attract, and happy endings."
+
+[[tag]]
+slug = "war-and-trauma"
+category = "literary-theme"
+description = "Visceral human cost of armed conflict, soldiers enduring battlefield terror, moral injury, civilian suffering, and the aftermath of war."
+
+[[tag]]
+slug = "colonialism-and-empire"
+category = "literary-theme"
+description = "Imperial conquest, cultural collision, anti-colonial resistance, exploitation of colonised lands, and postcolonial identity."
+
+[[tag]]
+slug = "absurdist-fiction"
+category = "literary-theme"
+description = "Surreal, darkly comic, or Kafkaesque narratives exposing the irrationality of existence, bureaucracy, and arbitrary fate."
+
+[[tag]]
+slug = "wilderness-survival"
+category = "literary-theme"
+description = "Humans pitted against unforgiving mountains, deserts, jungles, oceans, or frozen tundra in a raw test of endurance."
+
+# ============================================================================
+# Historical Eras & Distinct Settings
+# ============================================================================
+
+[[tag]]
+slug = "victorian-london"
+category = "setting-era"
+description = "Nineteenth-century Victorian England and fog-bound London, with rigid class hierarchies, parlours, slums, workhouses, and legal chambers."
+
+[[tag]]
+slug = "regency-england"
+category = "setting-era"
+description = "Early nineteenth-century Regency Britain, country estates, marriage markets, balls, gentry manners, and sharp social comedy."
+
+[[tag]]
+slug = "nineteenth-century-france"
+category = "setting-era"
+description = "Post-Napoleonic and nineteenth-century France, Parisian barricades, uprisings, bourgeois society, and sweeping French historical drama."
+
+[[tag]]
+slug = "french-revolution"
+category = "setting-era"
+description = "The French Revolution, the Terror, guillotines, aristocratic downfall, revolutionary fervour, and upheaval in late eighteenth-century Paris."
+
+[[tag]]
+slug = "imperial-russia"
+category = "setting-era"
+description = "Tsarist nineteenth-century Russia, provincial estates, civil servants, peasants, intelligentsia, and snowbound Russian life."
+
+[[tag]]
+slug = "ancient-rome"
+category = "setting-era"
+description = "The Roman Republic and Roman Empire, senators, legions, gladiators, imperial court intrigues, and Mediterranean antiquity."
+
+[[tag]]
+slug = "ancient-greece"
+category = "setting-era"
+description = "Classical Athens, Sparta, Hellenistic kingdoms, philosophers, Hoplite warfare, and the ancient Aegean world."
+
+[[tag]]
+slug = "ancient-egypt"
+category = "setting-era"
+description = "Pharaonic Egypt along the Nile, temple priests, pyramids, tomb mysteries, and Bronze Age Mediterranean dynasties."
+
+[[tag]]
+slug = "medieval-europe"
+category = "setting-era"
+description = "Middle Ages Europe, feudal castles, monastic scribes, knights, plagues, crusades, and medieval peasant and noble life."
+
+[[tag]]
+slug = "tudor-and-renaissance"
+category = "setting-era"
+description = "Sixteenth-century Renaissance Europe and Tudor England, court intrigues, religious reformation, patrons, and artistic rebirth."
+
+[[tag]]
+slug = "viking-age"
+category = "setting-era"
+description = "Norse raiders, longships, Icelandic sagas, Scandinavian kingdoms, shield walls, and early medieval North Atlantic voyages."
+
+[[tag]]
+slug = "feudal-japan"
+category = "setting-era"
+description = "Samurai, shoguns, warring clans, Edo-period cities, swordsmanship, honour codes, and historical Japanese court politics."
+
+[[tag]]
+slug = "american-frontier"
+category = "setting-era"
+description = "The nineteenth-century American West, pioneers, outlaws, frontier towns, cattle drives, and harsh western landscapes."
+
+[[tag]]
+slug = "american-civil-war"
+category = "setting-era"
+description = "The American Civil War, abolition, slavery, Union and Confederate campaigns, and Reconstruction-era upheaval."
+
+[[tag]]
+slug = "roaring-twenties"
+category = "setting-era"
+description = "The 1920s Jazz Age, Prohibition speakeasies, glittering wealth, modernist expatriates, and postwar disillusionment."
+
+[[tag]]
+slug = "world-war-i"
+category = "setting-era"
+description = "The First World War, Western Front trench warfare, artillery mud, collapsing empires, and the lost generation."
+
+[[tag]]
+slug = "world-war-ii"
+category = "setting-era"
+description = "World War II, occupied Europe, resistance networks, Blitz-era Britain, Pacific campaigns, codebreaking, and the Holocaust."
+
+[[tag]]
+slug = "cold-war-era"
+category = "setting-era"
+description = "Divided Berlin, Iron Curtain geopolitics, nuclear brinkmanship, Soviet-American rivalry, and mid-twentieth-century espionage."
+
+[[tag]]
+slug = "maritime-and-seafaring"
+category = "setting-era"
+description = "Age-of-sail naval voyages, whaling ships, pirates, mutinies, shipwrecks, and life aboard ocean-going vessels."
+
+[[tag]]
+slug = "arctic-and-polar-expedition"
+category = "setting-era"
+description = "Polar exploration, icebound ships, frostbite, Arctic and Antarctic survival, and harrowing expeditions into frozen wastelands."
+
+# ============================================================================
+# Non-Fiction Specific Topics & Disciplines
+# ============================================================================
+
+[[tag]]
+slug = "evolutionary-biology"
+category = "non-fiction"
+description = "Evolution by natural selection, origin of species, adaptation, speciation, descent with modification, and Darwinian biological science."
+
+[[tag]]
+slug = "natural-history"
+category = "non-fiction"
+description = "Field observations of wildlife, flora, fauna, geology, biodiversity, ecosystems, and scientific voyages documenting the natural world."
+
+[[tag]]
+slug = "genetics-and-dna"
+category = "non-fiction"
+description = "Heredity, molecular biology, genome sequencing, CRISPR gene editing, chromosomes, and how DNA shapes life and disease."
+
+[[tag]]
+slug = "neuroscience"
+category = "non-fiction"
+description = "How the human brain works, neural circuits, perception, memory, consciousness, neuroplasticity, and neurological case studies."
+
+[[tag]]
+slug = "astronomy-and-cosmology"
+category = "non-fiction"
+description = "Astrophysics, black holes, the Big Bang, dark matter, exoplanets, telescopes, and the origin and fate of the universe."
+
+[[tag]]
+slug = "quantum-physics"
+category = "non-fiction"
+description = "Quantum mechanics, wave-particle duality, entanglement, particle physics, relativity, and the mathematical foundations of matter."
+
+[[tag]]
+slug = "mathematics-and-logic"
+category = "non-fiction"
+description = "Pure and applied mathematics, number theory, probability, paradoxes, formal logic, and the history of mathematical breakthroughs."
+
+[[tag]]
+slug = "history-of-science"
+category = "non-fiction"
+description = "Scientific revolutions, landmark experiments, biographies of scientists, and how human knowledge of nature evolved across centuries."
+
+[[tag]]
+slug = "climate-and-ecology"
+category = "non-fiction"
+description = "Environmental science, climate change, conservation biology, deforestation, biodiversity loss, and planetary ecological systems."
+
+[[tag]]
+slug = "medicine-and-epidemics"
+category = "non-fiction"
+description = "Medical history, infectious disease outbreaks, immunology, surgery, clinical breakthroughs, and public health crises."
+
+[[tag]]
+slug = "psychology-and-cognition"
+category = "non-fiction"
+description = "Cognitive biases, decision-making, human memory, developmental psychology, emotion, perception, and mental health science."
+
+[[tag]]
+slug = "behavioral-economics"
+category = "non-fiction"
+description = "Irrational human choices, heuristics, nudges, incentives, risk perception, and the intersection of psychology and economics."
+
+[[tag]]
+slug = "macroeconomics-and-finance"
+category = "non-fiction"
+description = "Central banking, monetary policy, financial crashes, Wall Street, inflation, markets, debt cycles, and global capitalism."
+
+[[tag]]
+slug = "economic-history"
+category = "non-fiction"
+description = "The industrial revolution, trade networks, rise and fall of economic powers, wealth inequality, and long-term material progress."
+
+[[tag]]
+slug = "cryptography"
+category = "non-fiction"
+description = "Ciphers, codebreaking, Enigma, public-key encryption, zero-knowledge proofs, privacy engineering, and the history of secret writing."
+
+[[tag]]
+slug = "computer-science"
+category = "non-fiction"
+description = "Algorithms, computability, operating systems, compilers, distributed systems, computer architecture, and the history of computing."
+
+[[tag]]
+slug = "artificial-intelligence"
+category = "non-fiction"
+description = "Machine learning, neural networks, large language models, AI alignment, automation, and the societal impact of intelligent systems."
+
+[[tag]]
+slug = "cybersecurity"
+category = "non-fiction"
+description = "Hacking, malware, zero-day vulnerabilities, nation-state cyber operations, network defence, and digital security."
+
+[[tag]]
+slug = "software-engineering"
+category = "non-fiction"
+description = "Software architecture, programming craft, system design, testing, debugging, developer productivity, and technical leadership."
+
+[[tag]]
+slug = "engineering-and-invention"
+category = "non-fiction"
+description = "Materials science, bridges, aviation, rockets, industrial invention, structural failures, and the craft of building physical technology."
+
+[[tag]]
+slug = "moral-philosophy"
+category = "non-fiction"
+description = "Ethics, critiques of traditional morality, good and evil, virtue, justice, moral relativism, and philosophical values."
+
+[[tag]]
+slug = "stoicism"
+category = "non-fiction"
+description = "Stoic philosophy, resilience, self-mastery, Marcus Aurelius, Seneca, Epictetus, and cultivating calm amid adversity."
+
+[[tag]]
+slug = "existentialism"
+category = "non-fiction"
+description = "Existentialist thought on absurdity, authenticity, freedom, anxiety, meaning-making, and individual responsibility."
+
+[[tag]]
+slug = "epistemology"
+category = "non-fiction"
+description = "Philosophy of knowledge, skepticism, truth, scientific method, rationality, perception, and how we justify belief."
+
+[[tag]]
+slug = "political-philosophy"
+category = "non-fiction"
+description = "Theories of the state, liberty, democracy, social contract, justice, power, ideology, and constitutional governance."
+
+[[tag]]
+slug = "comparative-religion"
+category = "non-fiction"
+description = "Theology, world religions, scripture history, mysticism, secularism, and the evolution of spiritual traditions."
+
+[[tag]]
+slug = "anthropology"
+category = "non-fiction"
+description = "Human cultural evolution, ethnography, kinship systems, hunter-gatherer societies, rituals, and comparative human civilisations."
+
+[[tag]]
+slug = "archaeology"
+category = "non-fiction"
+description = "Excavations, lost cities, ancient scripts, prehistoric humans, material artefacts, and reconstructing forgotten civilisations."
+
+[[tag]]
+slug = "linguistics"
+category = "non-fiction"
+description = "Origin and evolution of languages, etymology, grammar, writing systems, phonetics, and how language shapes thought."
+
+[[tag]]
+slug = "military-history"
+category = "non-fiction"
+description = "Historical battles, military strategy, grand tactics, logistics, famous generals, and the evolution of warfare."
+
+[[tag]]
+slug = "geopolitics"
+category = "non-fiction"
+description = "International relations, great-power competition, diplomacy, borders, energy politics, alliances, and global strategic shifts."
+
+[[tag]]
+slug = "biography"
+category = "non-fiction"
+description = "In-depth biographical portraits tracing the lives, ambitions, struggles, and legacies of notable historical or modern figures."
+
+[[tag]]
+slug = "autobiography-and-memoir"
+category = "non-fiction"
+description = "First-person personal memoirs, autobiographical confessions, intimate reflections on upbringing, identity, and lived experience."
+
+[[tag]]
+slug = "addiction-memoir"
+category = "non-fiction"
+description = "First-person confessions and memoirs recounting opium, alcohol, or drug addiction, withdrawal, hallucinations, and recovery."
+
+[[tag]]
+slug = "travelogue"
+category = "non-fiction"
+description = "Literary travel writing, overland journeys, foreign cultures, geographical exploration, and vivid dispatches from distant places."
+
+[[tag]]
+slug = "investigative-journalism"
+category = "non-fiction"
+description = "Long-form investigative reporting exposing corporate fraud, political scandals, crime networks, and hidden institutional failures."
+
+[[tag]]
+slug = "true-crime"
+category = "non-fiction"
+description = "Non-fiction accounts of real murders, criminal investigations, trials, con artists, and forensic breakthroughs."
+
+[[tag]]
+slug = "sociology"
+category = "non-fiction"
+description = "Social institutions, urban communities, demographics, cultural norms, inequality, and how human groups organise."
+
+[[tag]]
+slug = "urbanism-and-architecture"
+category = "non-fiction"
+description = "City planning, architectural history, public transit, housing, skyscrapers, and how built environments shape daily life."
+
+[[tag]]
+slug = "art-history"
+category = "non-fiction"
+description = "Painting, sculpture, artistic movements, masterworks, aesthetics, and the cultural history of visual art."
+
+[[tag]]
+slug = "music-history"
+category = "non-fiction"
+description = "Composers, musical genres, sound theory, iconic recordings, cultural scenes, and the evolution of music."
+
+[[tag]]
+slug = "literary-criticism"
+category = "non-fiction"
+description = "Essays on literature, storytelling craft, close reading, literary movements, writing advice, and canonical authors."
+
+[[tag]]
+slug = "food-and-culinary-history"
+category = "non-fiction"
+description = "Gastronomy, culinary science, spice trade history, fermentation, agriculture, and the cultural story of food and drink."
+
+[[tag]]
+slug = "mountaineering-and-exploration"
+category = "non-fiction"
+description = "High-altitude climbing, Himalayan peaks, ocean crossings, polar expeditions, and real-life feats of extreme exploration."
+
+[[tag]]
+slug = "business-strategy"
+category = "non-fiction"
+description = "Company building, competitive strategy, management, startups, innovation, organisational culture, and corporate case studies."
+
+[[tag]]
+slug = "productivity-and-habits"
+category = "non-fiction"
+description = "Habit formation, deep focus, time management, deliberate practice, personal systems, and self-improvement craft."
+
+[[tag]]
+slug = "personal-finance"
+category = "non-fiction"
+description = "Investing, index funds, retirement planning, budgeting, tax strategy, and building long-term household financial independence."
+
+[[tag]]
+slug = "nutrition-and-health"
+category = "non-fiction"
+description = "Diet science, metabolism, sleep, longevity, exercise physiology, and evidence-based personal health."
+
+[[tag]]
+slug = "chess-and-game-theory"
+category = "non-fiction"
+description = "Chess strategy, grandmaster rivalries, mathematical game theory, poker probabilities, and competitive strategic thinking."

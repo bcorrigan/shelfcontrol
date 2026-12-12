@@ -1,4 +1,5 @@
 /target/
+.fastembed_cache/
 **/*.rs.bk
 /.idea/*
 Cargo.lock
@@ -34,3 +35,4 @@ test_server
 target
 test/library/*
 db
+deploy.rb

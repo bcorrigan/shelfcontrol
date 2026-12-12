@@ -1,33 +1,26 @@
-use failure::Fail;
+use serde::Serialize;
 use tantivy::directory::error::OpenDirectoryError;
 use tantivy::query::QueryParserError;
 use tantivy::query::QueryParserError::*;
 use tantivy::TantivyError;
+use thiserror::Error;
 
-//Not runtime errors (so doesn't derive Fail)
-//Rather, error caused by client use eg. search for non-existent field
-#[derive(Serialize, Debug, Fail)]
+// Error caused by client use e.g. search for non-existent field
+#[derive(Serialize, Debug, Error)]
+#[error("({name}, {msg})")]
 pub struct ClientError {
 	pub name: String,
 	pub msg: String,
 }
 
-impl std::fmt::Display for ClientError {
-	fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-		write!(f, "({}, {})", self.name, self.msg)
-	}
-}
-
-#[derive(Debug, Fail)]
+#[derive(Debug, Error)]
 pub enum StoreError {
-	//#[fail(display = "IO error:'{}'", _0)]
-	//IOError(#[cause] std::io::Error),
-	#[fail(display = "Error with store:'{}'", _0)]
+	#[error("Error with store:'{0}'")]
 	DbError(String),
-	#[fail(display = "Error initialising store:'{}'", _0)]
+	#[error("Error initialising store:'{0}'")]
 	InitError(String),
-	#[fail(display = "Client Error: {}", _0)]
-	ClientError(#[cause] ClientError),
+	#[error("Client Error: {0}")]
+	ClientError(#[from] ClientError),
 }
 
 impl From<TantivyError> for StoreError {
@@ -42,9 +35,9 @@ impl From<OpenDirectoryError> for StoreError {
 	}
 }
 
-impl From<ClientError> for StoreError {
-	fn from(ce: ClientError) -> StoreError {
-		StoreError::ClientError(ce)
+impl From<std::io::Error> for StoreError {
+	fn from(ioe: std::io::Error) -> StoreError {
+		StoreError::DbError(ioe.to_string())
 	}
 }
 

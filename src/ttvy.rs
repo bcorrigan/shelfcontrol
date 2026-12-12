@@ -1,15 +1,15 @@
 use std::error::Error;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use std::fs;
 use std::io;
 use std::path::Path;
 use std::process;
 
-use tantivy::collector::{Collector, Count, SegmentCollector, TopDocs};
+use tantivy::collector::{Collector, Count, DocSetCollector, SegmentCollector, TopDocs};
 use tantivy::directory::MmapDirectory;
-use tantivy::query::TermQuery;
+use tantivy::query::{TermQuery, TermSetQuery};
 use tantivy::schema::*;
 use tantivy::store::StoreReader;
 use tantivy::DocId;
@@ -41,6 +41,7 @@ pub struct TantivyWriter<'a> {
 	pubdate: Field,
 	moddate: Field,
 	cover_mime: Field,
+	excerpt: Field,
 	tags: Field,
 	sanitiser: Builder<'a>,
 }
@@ -70,6 +71,7 @@ impl<'a> TantivyWriter<'a> {
 		let moddate = schema_builder.add_text_field("moddate", TEXT | STORED);
 		//let moddate = schema_builder.add_date_field("moddate", STORED | INDEXED);
 		let cover_mime = schema_builder.add_text_field("cover_mime", TEXT | STORED);
+		let excerpt = schema_builder.add_text_field("excerpt", STORED);
 		let tags = schema_builder.add_facet_field("tags", STORED | INDEXED);
 		let schema = schema_builder.build();
 		let path_dir = dir.clone();
@@ -89,7 +91,7 @@ impl<'a> TantivyWriter<'a> {
 
 		let mut b = Builder::default();
 		{
-			b.link_rel(None).url_relative(UrlRelative::PassThrough).tags(hashset![
+			b.link_rel(None).url_relative(UrlRelative::PassThrough).tags(HashSet::from([
 				"b",
 				"i",
 				"p",
@@ -111,8 +113,8 @@ impl<'a> TantivyWriter<'a> {
 				"h5",
 				"h4",
 				"h3",
-				"abbr"
-			]);
+				"abbr",
+			]));
 		}
 
 		Ok(TantivyWriter {
@@ -128,6 +130,7 @@ impl<'a> TantivyWriter<'a> {
 			pubdate,
 			moddate,
 			cover_mime,
+			excerpt,
 			tags,
 			sanitiser: b,
 		})
@@ -157,6 +160,9 @@ impl<'a> BookWriter for TantivyWriter<'a> {
 			ttdoc.add_text(self.pubdate, bm.pubdate.as_ref().unwrap_or(&empty_str));
 			ttdoc.add_text(self.moddate, &bm.moddate.as_ref().unwrap_or(&empty_str));
 			ttdoc.add_text(self.cover_mime, &bm.cover_mime.as_ref().unwrap_or(&empty_str));
+			if let Some(ex) = bm.excerpt.as_deref().filter(|s| !s.is_empty()) {
+				ttdoc.add_text(self.excerpt, ex);
+			}
 
 			if bm.subject.is_some() {
 				let mut tagsmap = HashMap::new();
@@ -171,7 +177,7 @@ impl<'a> BookWriter for TantivyWriter<'a> {
 				}
 			}
 
-			self.index_writer.write().unwrap().add_document(ttdoc);
+			self.index_writer.write().unwrap().add_document(ttdoc)?;
 
 			//tags can probably be "facets" in tantivy, see: https://github.com/tantivy-search/tantivy/issues/215
 			//this appears ot be only way to support multiple of them
@@ -268,6 +274,80 @@ impl TantivyReader {
 			query: Some(query.to_string()),
 			payload: books,
 		})
+	}
+
+	/// Run a lexical BM25 query and return `(book_id, score)` pairs plus total hit count.
+	pub fn search_ids(&self, query: &str, limit: usize) -> Result<(Vec<(i64, f32)>, usize), StoreError> {
+		if limit == 0 {
+			return Ok((Vec::new(), 0));
+		}
+		let searcher = self.reader.searcher();
+		let schema = searcher.schema();
+		let tquery = self.query_parser.parse_query(query)?;
+
+		let top_collector = TopDocs::with_limit(limit).order_by_score();
+		let count_collector = Count;
+		let (top_docs, total_count) = searcher.search(&tquery, &(top_collector, count_collector))?;
+
+		let mut ranked = Vec::with_capacity(top_docs.len());
+		for (score, doc_addr) in top_docs {
+			if let Ok(doc) = searcher.doc::<tantivy::TantivyDocument>(doc_addr) {
+				let id = self.get_doc_i64("id", &doc, schema);
+				ranked.push((id, score));
+			}
+		}
+
+		Ok((ranked, total_count))
+	}
+
+	/// Hydrate a batch of book IDs in a single Tantivy query.
+	pub fn get_books(&self, ids: &[i64]) -> Result<HashMap<i64, BookMetadata>, StoreError> {
+		let mut out = HashMap::with_capacity(ids.len());
+		if ids.is_empty() {
+			return Ok(out);
+		}
+
+		let searcher = self.reader.searcher();
+		let schema = searcher.schema();
+		let terms: Vec<Term> = ids.iter().map(|&id| Term::from_field_i64(self.id_field, id)).collect();
+		let query = TermSetQuery::new(terms);
+		let doc_addrs = searcher.search(&query, &DocSetCollector)?;
+
+		for doc_addr in doc_addrs {
+			if let Ok(doc) = searcher.doc::<tantivy::TantivyDocument>(doc_addr) {
+				let bm = self.to_bm(&doc, schema);
+				out.insert(bm.id, bm);
+			}
+		}
+
+		Ok(out)
+	}
+
+	/// Total number of live documents currently in the Tantivy index.
+	pub fn num_docs(&self) -> u64 {
+		self.reader.searcher().num_docs()
+	}
+
+	/// Stream every live `BookMetadata` from the Tantivy docstore without loading the whole index into RAM.
+	pub fn for_each_book<F>(&self, mut f: F) -> Result<usize, StoreError>
+	where
+		F: FnMut(BookMetadata) -> Result<(), StoreError>,
+	{
+		let searcher = self.reader.searcher();
+		let schema = searcher.schema();
+		let mut count = 0usize;
+
+		for segment_reader in searcher.segment_readers() {
+			let store_reader = segment_reader.get_store_reader(64)?;
+			for doc_id in segment_reader.doc_ids_alive() {
+				let doc: tantivy::TantivyDocument = store_reader.get(doc_id)?;
+				let bm = self.to_bm(&doc, schema);
+				f(bm)?;
+				count += 1;
+			}
+		}
+
+		Ok(count)
 	}
 
 	pub fn categorise(&self, field: &str, prefix: &str, query: Option<&str>, floor: usize) -> Result<CategorySearchResult, StoreError> {
@@ -392,7 +472,17 @@ impl TantivyReader {
 			pubdate: self.get_doc_str("pubdate", &doc, &schema),
 			moddate: self.get_doc_str("moddate", &doc, &schema),
 			cover_mime: self.get_doc_str("cover_mime", &doc, &schema),
+			excerpt: self.get_optional_doc_str("excerpt", &doc, &schema),
+			auto_tags: None,
 		}
+	}
+
+	fn get_optional_doc_str(&self, field: &str, doc: &tantivy::TantivyDocument, schema: &Schema) -> Option<String> {
+		let f = schema.get_field(field).ok()?;
+		doc.get_first(f)
+			.and_then(|val| val.as_str())
+			.map(str::to_string)
+			.filter(|s| !s.is_empty())
 	}
 
 	//I *know* the fields are present in schema, and I *know* that certain fields eg id are always populated, so just unwrap() here
